@@ -151,9 +151,9 @@ Produce the final signal inventory in this format:
 ```
 | # | Signal | Source Field | Table | Coverage | Top Values | Assessment | Phase |
 |---|--------|-------------|-------|----------|------------|------------|-------|
-| 1 | Loyalty Tier | loyalty_program_tier | crm_account | 34.2% | Gold (40%), Silver (30%)... | GO — clear ordinal signal, has created_date guard | Current |
+| 1 | Loyalty Tier | loyalty_program_tier | crm_account | 34.2% | Gold (40%), Silver (30%)... | GO — clear ordinal signal, dated by a change history | Current |
 | 2 | Demo Request | demo_requested_flag | crm_lead | 8.1% | TRUE (8.1%), NULL (91.9%) | GO — low coverage but high-value signal for converted pop | Current |
-| 3 | Fax Opt-In | fax_opt_in | crm_contact | 0.006% | TRUE (6 rows) | NO-GO — effectively empty | Skip |
+| 3 | Fax Opt-In | fax_opt_in | crm_contact | <0.01% | TRUE (a handful of rows) | NO-GO — effectively empty | Skip |
 | 4 | Household Income | household_income_bracket | crm_financial | 12.3% | NULL handling unclear | DEFER — no temporal guard, coverage borderline | Phase 2 |
 ```
 

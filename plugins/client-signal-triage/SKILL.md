@@ -6,7 +6,8 @@ description: >
   evaluate", "which of these fields are available in BQ?", "triage these candidate features",
   "we got a new field list from the client team", "which of these fields should we add?",
   "parse this client email for potential model signals", "what signals can we use from this
-  list?". For one field, use ml-feature-evaluator.
+  list?", "we received a field mapping document, what's usable?", "check data availability for these
+  signals", "bulk check these columns for coverage". For one field, use ml-feature-evaluator.
 author: wan-huiyan
 version: 1.2.0
 date: 2026-12-23

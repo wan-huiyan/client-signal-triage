@@ -1,11 +1,16 @@
+> **Retired.** This skill now lives in
+> [ml-feature-evaluator](https://github.com/wan-huiyan/ml-feature-evaluator) as a second plugin:
+> `/plugin marketplace add wan-huiyan/ml-feature-evaluator`, then
+> `/plugin install client-signal-triage@wan-huiyan-ml-feature-evaluator`.
+
 # Client Signal Triage
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/client-signal-triage)](https://github.com/wan-huiyan/client-signal-triage/releases) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code) [![license](https://img.shields.io/github/license/wan-huiyan/client-signal-triage)](LICENSE) [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/client-signal-triage)](https://github.com/wan-huiyan/client-signal-triage/commits)
 
-When a client sends 15 CRM fields to evaluate for a model, manually checking each one for coverage, temporal safety, and composite potential takes hours. This skill does it systematically in minutes — GO/DEFER/NO-GO with evidence.
-
-When a client sends a list of 15 CRM fields they want evaluated for a churn model, this skill systematically checks each one against your data warehouse — coverage, temporal safety, composite potential — and produces a prioritized signal inventory in minutes instead of hours.
+When a client sends a list of 15 CRM fields they want evaluated for a churn model, this skill systematically checks each one against your data warehouse — coverage, temporal safety, composite potential — and produces a prioritized signal inventory.
 
 ## Quick Start
+
+An illustration with made-up numbers:
 
 ```
 You: The client sent over these fields they want us to evaluate for the
@@ -36,26 +41,22 @@ Claude: [Runs 6-phase triage workflow]
 
 ## Installation
 
-**Claude Code (plugin install — recommended):**
-```bash
-# Add the marketplace, then install the plugin
-claude plugin marketplace add wan-huiyan/client-signal-triage
-claude plugin install client-signal-triage@wan-huiyan-client-signal-triage
+This repo is retired. Install from
+[ml-feature-evaluator](https://github.com/wan-huiyan/ml-feature-evaluator), one command at a time:
+
+```
+/plugin marketplace add wan-huiyan/ml-feature-evaluator
 ```
 
-**Claude Code (git clone):**
-```bash
-git clone https://github.com/wan-huiyan/client-signal-triage.git ~/.claude/skills/client-signal-triage
+```
+/plugin install client-signal-triage@wan-huiyan-ml-feature-evaluator
 ```
 
-**Cursor** (2.4+):
-```bash
-# Per-project rule (most reliable)
-mkdir -p .cursor/rules
-# Copy plugins/client-signal-triage/SKILL.md content into .cursor/rules/client-signal-triage.mdc with alwaysApply: true
+Or copy the skill folder:
 
-# Or via npx skills CLI
-npx skills add wan-huiyan/client-signal-triage --global
+```bash
+git clone --depth 1 https://github.com/wan-huiyan/ml-feature-evaluator.git /tmp/ml-feature-evaluator
+mkdir -p ~/.claude/skills && cp -R /tmp/ml-feature-evaluator/plugins/client-signal-triage ~/.claude/skills/client-signal-triage
 ```
 
 ## What You Get
@@ -77,7 +78,6 @@ npx skills add wan-huiyan/client-signal-triage --global
 | **Temporal Safety** | Often forgotten until leakage is discovered | Assessed for every field upfront |
 | **Composites** | Rarely considered | Systematically scanned after individual classification |
 | **Handoff** | Unstructured notes | Prioritized GO list ready for `ml-feature-evaluator` |
-| **Time** | 2-4 hours for 15 fields | 15-30 minutes |
 
 ## How It Works
 

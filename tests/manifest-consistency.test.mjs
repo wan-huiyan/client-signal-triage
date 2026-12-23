@@ -312,3 +312,20 @@ describe("Manifest consistency", () => {
     });
   }
 });
+
+// Claude Code rejects a string author and a skills list of objects, and cuts a
+// listed description at 1536 characters.
+describe("Plugin install requirements", () => {
+  it("plugin.json passes the fields plugin validation checks", () => {
+    assert.equal(typeof files.pluginJson.author, "object", "author must be an object");
+    for (const skill of [files.pluginJson.skills ?? []].flat()) {
+      assert.equal(typeof skill, "string", "skills entries must be path strings");
+    }
+  });
+
+  it("description fits the listing", () => {
+    const block = files.rootSkillMd.match(/^description:[ \t]*>[ \t]*\n((?:[ \t]+.*\n)+)/m);
+    const length = block[1].split("\n").map((l) => l.trim()).join(" ").trim().length;
+    assert.ok(length <= 1536, `${length} characters`);
+  });
+});
